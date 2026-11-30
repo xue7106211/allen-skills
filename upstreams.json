@@ -13,5 +13,12 @@
     "license": "LICENSE",
     "notice": "NOTICE.md",
     "commit": "89dd7ea1627fa5a68fc528212293fa9e46ee8972"
+  },
+  "preflight": {
+    "repo": "https://github.com/preflightsh/preflight",
+    "ref": "main",
+    "path": "skills/preflight",
+    "license": "LICENSE",
+    "commit": "4778a82119a991406a28bd1a1a13ccf32bc9a259"
   }
 }

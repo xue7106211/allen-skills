@@ -18,6 +18,7 @@ Allen 的 Agent Skills monorepo。每个子目录是一个独立 skill，可用 
 | `stageshow/` | `stageshow` | 用 React 做逼真产品 UI 插画/光标动效演示（kit + examples + film 校验；vendored from benjitaylor/skills） |
 | `unslop/` | `unslop` | 把 AI 味的 vibecoded UI 改成有自身性格的设计（CC BY 4.0，作者 Damir Sokolovsky；自动同步自 heydamir/unslop） |
 | `impeccable/` | `impeccable` | 前端界面设计、评审与打磨（polish / audit / critique 等子命令；Apache 2.0，作者 Paul Bakaus；自动同步自 pbakaus/impeccable） |
+| `preflight/` | `preflight` | 上线前扫描项目就绪度（配置、安全、SEO、密钥、CI；MIT，作者 Jon C. Phillips；自动同步自 preflightsh/preflight） |
 
 ### Related
 
@@ -42,6 +43,7 @@ npx skills add xue7106211/allen-skills --skill interface-bts
 npx skills add xue7106211/allen-skills --skill stageshow
 npx skills add xue7106211/allen-skills --skill unslop
 npx skills add xue7106211/allen-skills --skill impeccable
+npx skills add xue7106211/allen-skills --skill preflight
 ```
 
 ## 上游同步（Upstream sync）
