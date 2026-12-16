@@ -46,25 +46,16 @@ npx skills add xue7106211/allen-skills --skill impeccable
 npx skills add xue7106211/allen-skills --skill preflight
 ```
 
-## OpenCode Commands
+## Commands（OpenCode + Cursor）
 
-`commands/` 存放 [OpenCode](https://opencode.ai/docs/commands/) 自定义 slash command 提示词（Markdown），**不是** skill，不会被 `npx skills add` 当作 skill 安装。说明文档在 `docs/opencode-commands.md`，不放进 `commands/`，避免被发现成假命令 `/README`。
-
-本仓是这些命令的来源。安装时把本仓每个 `.md` 链到本地 OpenCode 全局目录；不要把本地已有命令迁入本仓，也不要把 `~/.config/opencode/commands` 整目录换成指向本仓的 symlink。
+`commands/` 存放自定义 slash command 提示词（Markdown），**不是** skill。同一份源可同步到 OpenCode 与 Cursor。说明在 `docs/opencode-commands.md`（勿把文档放进 `commands/`，以免 OpenCode 当成假命令）。
 
 ```bash
-REPO=~/allen-skills   # 换成你的克隆路径
-TARGET=~/.config/opencode/commands
-mkdir -p "$TARGET"
-# 保留相对路径（含 c/ 前缀命名空间），使 /c/code-review 可用
-while IFS= read -r -d '' f; do
-  rel="${f#"$REPO"/commands/}"
-  mkdir -p "$TARGET/$(dirname "$rel")"
-  ln -sfn "$f" "$TARGET/$rel"
-done < <(find "$REPO/commands" -type f -name '*.md' -print0)
+bash scripts/sync-commands.sh
 ```
 
-同名路径用本仓版本覆盖；本地独有的 `.md` 保留。本仓命令统一挂在 `/c/...` 下，见 `docs/opencode-commands.md`。
+- OpenCode：`/c/code-review` 等（`~/.config/opencode/commands/c/...`）
+- Cursor：`/c-code-review` 等（`~/.cursor/commands/c-....md`；Agent 输入框键入 `/`）
 
 ## 上游同步（Upstream sync）
 

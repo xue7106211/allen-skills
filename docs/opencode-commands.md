@@ -1,26 +1,33 @@
-# OpenCode Commands
+# Commands（OpenCode + Cursor）
 
-`commands/` 存放 [OpenCode](https://opencode.ai/docs/commands/) 自定义 slash command，随本仓版本管理，**不是** Agent Skill（不要在该目录放 `SKILL.md`）。
+`commands/` 存放自定义 slash command 提示词，随本仓版本管理，**不是** Agent Skill（不要在该目录放 `SKILL.md`）。同一份 Markdown 可同步到 OpenCode 与 Cursor。
 
 说明文档放在本文件，而不是 `commands/` 内：OpenCode 会发现目录下每一个 `.md`，若把 README 放进去会多出假命令 `/README`。
 
-官方文档：<https://opencode.ai/docs/commands/>（字段与 JSON 形态见 [#json](https://opencode.ai/docs/commands/#json) / [Fields](https://opencode.ai/docs/commands/#fields)）。
+| 工具 | 全局目录 | 本仓调用名 | 官方说明 |
+|---|---|---|---|
+| [OpenCode](https://opencode.ai/docs/commands/) | `~/.config/opencode/commands/` | `/c/code-review`（保留子目录） | [Commands](https://opencode.ai/docs/commands/)（[#json](https://opencode.ai/docs/commands/#json) / [Fields](https://opencode.ai/docs/commands/#fields)） |
+| Cursor / Grok Build | `~/.cursor/commands/` | `/c-code-review`（扁平 `c-…`，打 `/c` 可筛） | [Changelog 1.6](https://cursor.com/changelog/1-6)（Agent 输入框键入 `/`） |
+
+差异（写模板时要知道）：
+
+- OpenCode：支持 `$ARGUMENTS` / `$1`…，以及 frontmatter 的 `agent` / `model` / `subagent`。
+- Cursor：命令是整段 Markdown 插入对话；**文档未提供** `$ARGUMENTS` 展开。本仓模板保留 `$ARGUMENTS` 给 OpenCode，并注明若未展开则以「命令后同条消息里的文字」为准。
+- Cursor 正把部分工作迁向 Skills（`disable-model-invocation: true` 可模拟「仅手动 / 调用」）；本仓仍用 commands 文件，便于与 OpenCode 共用一份源。
 
 ## 命名与发现
 
-- 仅发现 `.md` 文件；文件名（去掉扩展名）即命令名。例如 `code-review.md` → `/code-review`。
-- 子目录形成命名空间：`team/review.md` → `/team/review`。
-- **本仓约定**：所有命令放在 `commands/c/` 下，统一快捷前缀 `/c/...`（打 `/c` 即可筛出本仓命令）。
-- 全局目录：`~/.config/opencode/commands/`；项目目录：`.opencode/commands/`（项目优先于全局）。
-- Markdown 与 JSON 配置共用同一 registry；同名后者覆盖前者。
+- **本仓约定**：源文件在 `commands/c/`；OpenCode → `/c/...`，Cursor → `/c-...`。
+- OpenCode：仅发现 `.md`；子目录即命名空间（`c/code-review.md` → `/c/code-review`）。也可写在项目 `.opencode/commands/`。
+- Cursor：项目级 `.cursor/commands/`，个人级 `~/.cursor/commands/`；本仓同步到个人级。扁平文件名即命令名。
 
 ## 本仓命令
 
-| 文件 | 命令 | 说明 |
-|---|---|---|
-| `commands/c/clarify-options.md` | `/c/clarify-options` | 先问清偏好，再给出 3 版方案 |
-| `commands/c/code-review.md` | `/c/code-review` | 用中文审查代码，聚焦缺陷与可改进点 |
-| `commands/c/restate-goal.md` | `/c/restate-goal` | 用自己的话复述我的目标与要解决的问题 |
+| 文件 | OpenCode | Cursor | 说明 |
+|---|---|---|---|
+| `commands/c/clarify-options.md` | `/c/clarify-options` | `/c-clarify-options` | 先问清偏好，再给出 3 版方案 |
+| `commands/c/code-review.md` | `/c/code-review` | `/c-code-review` | 用中文审查代码，聚焦缺陷与可改进点 |
+| `commands/c/restate-goal.md` | `/c/restate-goal` | `/c-restate-goal` | 用自己的话复述我的目标与要解决的问题 |
 
 ## 撰写规格（对齐 OpenCode Fields / JSON）
 
@@ -80,22 +87,18 @@ Review $ARGUMENTS. Report bugs first.
 - 需要插入 shell 输出时用 `` !`command` ``（先展开占位符再执行）；勿把不信任参数塞进 shell 块。本仓全局命令慎用。
 - **切勿**写入 API key、token、密码或其他密钥。
 
-## 同步到本地 OpenCode
+## 同步到本机（OpenCode + Cursor）
 
-本仓是这些命令的来源。安装时把本仓每个 `.md` 链到本地 OpenCode 全局目录；不要把本地已有命令迁入本仓，也不要把 `~/.config/opencode/commands` 整目录换成指向本仓的 symlink。
+本仓是权威来源。用脚本把每个 `.md` **分别**链到两个全局目录（不整目录替换，本地独有文件保留）：
 
 ```bash
-REPO=~/allen-skills   # 换成你的克隆路径
-TARGET=~/.config/opencode/commands
-mkdir -p "$TARGET"
-# 保留相对路径（含 c/ 前缀命名空间），使 /c/code-review 可用
-while IFS= read -r -d '' f; do
-  rel="${f#"$REPO"/commands/}"
-  mkdir -p "$TARGET/$(dirname "$rel")"
-  ln -sfn "$f" "$TARGET/$rel"
-done < <(find "$REPO/commands" -type f -name '*.md' -print0)
+# 在本仓根目录执行（或先 export REPO=~/allen-skills）
+bash scripts/sync-commands.sh
 ```
 
-同名路径用本仓版本覆盖；本地独有的 `.md` 保留。若本地仍链着旧的顶层或 `/a/...` 路径，可手动删掉以免与 `/c/...` 并存混淆。
+效果：
 
-项目级命令也可放在某个仓库的 `.opencode/commands/`；本仓这份面向「跨项目共用」的全局命令。
+- OpenCode：`~/.config/opencode/commands/c/code-review.md` → `/c/code-review`
+- Cursor：`~/.cursor/commands/c-code-review.md` → `/c-code-review`
+
+若曾用旧的 `/a/...` 或顶层文件名，删掉对应陈旧 symlink 以免混淆。
