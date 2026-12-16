@@ -13,6 +13,14 @@
 - 全局目录：`~/.config/opencode/commands/`；项目目录：`.opencode/commands/`（项目优先于全局）。
 - Markdown 与 JSON 配置共用同一 registry；同名后者覆盖前者。
 
+## 本仓命令
+
+| 文件 | 命令 | 说明 |
+|---|---|---|
+| `commands/clarify-options.md` | `/clarify-options` | 先问清偏好，再给出 3 版方案 |
+| `commands/code-review.md` | `/code-review` | 用中文审查代码，聚焦缺陷与可改进点 |
+| `commands/restate-goal.md` | `/restate-goal` | 用自己的话复述我的目标与要解决的问题 |
+
 ## 撰写规格（对齐 OpenCode Fields / JSON）
 
 OpenCode 支持两种等价定义方式：
@@ -71,26 +79,19 @@ Review $ARGUMENTS. Report bugs first.
 - 需要插入 shell 输出时用 `` !`command` ``（先展开占位符再执行）；勿把不信任参数塞进 shell 块。本仓全局命令慎用。
 - **切勿**写入 API key、token、密码或其他密钥。
 
-## 本机 symlink 安装
+## 同步到本地 OpenCode
+
+本仓是这些命令的来源。安装时把本仓每个 `.md` 链到本地 OpenCode 全局目录；不要把本地已有命令迁入本仓，也不要把 `~/.config/opencode/commands` 整目录换成指向本仓的 symlink。
 
 ```bash
 REPO=~/allen-skills   # 换成你的克隆路径
 TARGET=~/.config/opencode/commands
-
-mkdir -p ~/.config/opencode
-
-# 已正确链到本仓：无需再做
-if [[ -L "$TARGET" && "$(readlink "$TARGET")" == "$REPO/commands" ]]; then
-  echo "already linked"
-# 目标是普通目录：先把其中的 .md 迁入 $REPO/commands/，再删掉空目录后链接
-elif [[ -d "$TARGET" && ! -L "$TARGET" ]]; then
-  echo "move existing .md into $REPO/commands/, then: rmdir \"$TARGET\" && ln -s \"$REPO/commands\" \"$TARGET\""
-# 其他已存在目标（错误链接等）：先处理后再链，避免在目录内再套一层 commands/
-elif [[ -e "$TARGET" ]]; then
-  echo "resolve existing $TARGET first, then: ln -s \"$REPO/commands\" \"$TARGET\""
-else
-  ln -s "$REPO/commands" "$TARGET"
-fi
+mkdir -p "$TARGET"
+for f in "$REPO"/commands/*.md; do
+  ln -sfn "$f" "$TARGET/$(basename "$f")"
+done
 ```
+
+同名文件用本仓版本覆盖；本地独有的 `.md` 保留。
 
 项目级命令也可放在某个仓库的 `.opencode/commands/`；本仓这份面向「跨项目共用」的全局命令。

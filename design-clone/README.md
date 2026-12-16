@@ -11,30 +11,10 @@ High-fidelity webpage clone skill for Cursor / Claude Code agents. Merges **Desi
 
 ## Install
 
-### Cursor (personal skill)
+本 skill 已迁入 [allen-skills](https://github.com/xue7106211/allen-skills)，旧独立仓库已归档。请勿再向旧仓提交；安装与更新一律以 allen-skills 为准：
 
 ```bash
-git clone https://github.com/xue7106211/design-clone.git ~/.cursor/skills/design-clone
-```
-
-Or on Windows:
-
-```powershell
-git clone https://github.com/xue7106211/design-clone.git $env:USERPROFILE\.cursor\skills\design-clone
-```
-
-Restart Cursor or start a new agent session. The skill auto-discovers from `~/.cursor/skills/`.
-
-### Claude Code
-
-```bash
-git clone https://github.com/xue7106211/design-clone.git ~/.claude/skills/design-clone
-```
-
-### Skills CLI (optional)
-
-```bash
-npx skills add xue7106211/design-clone
+npx skills add xue7106211/allen-skills --skill design-clone
 ```
 
 ## Usage

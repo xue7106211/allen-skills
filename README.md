@@ -1,6 +1,6 @@
 # allen-skills
 
-Allen 的 Agent Skills monorepo。每个子目录是一个独立 skill，可用 Skills CLI 按需安装。**本仓是权威来源（canonical source）**；下列 Legacy 独立仓库已迁入本 monorepo，并已在 GitHub 归档。
+Allen 的 Agent Skills monorepo。带 `SKILL.md` 的顶层目录是独立 skill，可用 Skills CLI 按需安装。`commands/`、`docs/`、`scripts/` 不是 skill。**本仓是权威来源（canonical source）**；下列 Legacy 独立仓库已迁入本 monorepo，并已在 GitHub 归档。文档索引见 [`docs/index.md`](docs/index.md)。
 
 ## Skills
 
@@ -48,16 +48,20 @@ npx skills add xue7106211/allen-skills --skill preflight
 
 ## OpenCode Commands
 
-`commands/` 存放 [OpenCode](https://opencode.ai/docs/commands/) 自定义 slash command 提示词（Markdown），**不是** skill，不会被 `npx skills add` 当作 skill 安装。本机可 symlink 到 OpenCode 全局命令目录：
+`commands/` 存放 [OpenCode](https://opencode.ai/docs/commands/) 自定义 slash command 提示词（Markdown），**不是** skill，不会被 `npx skills add` 当作 skill 安装。说明文档在 `docs/opencode-commands.md`，不放进 `commands/`，避免被发现成假命令 `/README`。
+
+本仓是这些命令的来源。安装时把本仓每个 `.md` 链到本地 OpenCode 全局目录；不要把本地已有命令迁入本仓，也不要把 `~/.config/opencode/commands` 整目录换成指向本仓的 symlink。
 
 ```bash
-mkdir -p ~/.config/opencode
-# 若 ~/.config/opencode/commands 已是指向本仓的正确 symlink，跳过
-# 若是普通目录：先把其中的 .md 迁入本仓 commands/，再 rmdir 后执行下一行（勿在已存在的目录上直接 ln，否则会套成 commands/commands）
-ln -s ~/allen-skills/commands ~/.config/opencode/commands
+REPO=~/allen-skills   # 换成你的克隆路径
+TARGET=~/.config/opencode/commands
+mkdir -p "$TARGET"
+for f in "$REPO"/commands/*.md; do
+  ln -sfn "$f" "$TARGET/$(basename "$f")"
+done
 ```
 
-（克隆路径不同则改 `ln -s` 左侧路径。）撰写规格与完整安装步骤见 `docs/opencode-commands.md`。
+同名文件用本仓版本覆盖；本地独有的 `.md` 保留。当前命令与字段规格见 `docs/opencode-commands.md`。
 
 ## 上游同步（Upstream sync）
 
@@ -66,6 +70,7 @@ ln -s ~/allen-skills/commands ~/.config/opencode/commands
 - 自动：`.github/workflows/sync-upstream.yml` 每天 09:00（北京时间）检查上游，有变化时开或更新 `chore/sync-upstream` PR，PR 描述附 compare 链接。也可在 Actions 页手动触发。
 - 手动：`bash scripts/sync-upstream.sh [skill ...]`，依赖 `git`、`jq`、`rsync`。
 - 新增条目：在 `upstreams.json` 加一项后运行脚本，并在上方 Skills 表登记。
+- 结构检查脚本是 `scripts/check-structure.sh`。CI（`.github/workflows/ci.yml`）在 Ubuntu 上运行它（`main` 的 push 与 pull request）；上游同步 workflow 开 PR 前也会跑同一检查。脚本使用 `mapfile`，需要 Bash 4+；macOS 自带的 Bash 3.2 跑不了。根目录没有 `package.json`，因此没有 npm test / lint / build。
 
 ## Legacy 仓库迁移
 
