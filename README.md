@@ -46,6 +46,16 @@ npx skills add xue7106211/allen-skills --skill impeccable
 npx skills add xue7106211/allen-skills --skill preflight
 ```
 
+## OpenCode Commands
+
+`commands/` 存放 [OpenCode](https://opencode.ai/docs/commands/) 自定义 slash command 提示词（Markdown），**不是** skill，不会被 `npx skills add` 当作 skill 安装。本机可 symlink 到 OpenCode 全局命令目录：
+
+```bash
+ln -s ~/allen-skills/commands ~/.config/opencode/commands
+```
+
+（克隆路径不同则改左侧路径；若目标已有文件，先迁入本仓再链。）详见 `commands/README.md`。
+
 ## 上游同步（Upstream sync）
 
 `upstreams.json` 登记需要跟随上游更新的 vendored skill（仓库、分支、子路径、已同步 commit）。这些目录由脚本整体镜像，**不要在本仓直接修改**，下次同步会覆盖。
