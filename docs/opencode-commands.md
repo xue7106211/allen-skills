@@ -10,7 +10,7 @@
 
 - 仅发现 `.md` 文件；文件名（去掉扩展名）即命令名。例如 `code-review.md` → `/code-review`。
 - 子目录形成命名空间：`team/review.md` → `/team/review`。
-- **本仓约定**：所有命令放在 `commands/a/` 下，统一快捷前缀 `/a/...`（打 `/a` 即可筛出本仓命令）。
+- **本仓约定**：所有命令放在 `commands/c/` 下，统一快捷前缀 `/c/...`（打 `/c` 即可筛出本仓命令）。
 - 全局目录：`~/.config/opencode/commands/`；项目目录：`.opencode/commands/`（项目优先于全局）。
 - Markdown 与 JSON 配置共用同一 registry；同名后者覆盖前者。
 
@@ -18,9 +18,9 @@
 
 | 文件 | 命令 | 说明 |
 |---|---|---|
-| `commands/a/clarify-options.md` | `/a/clarify-options` | 先问清偏好，再给出 3 版方案 |
-| `commands/a/code-review.md` | `/a/code-review` | 用中文审查代码，聚焦缺陷与可改进点 |
-| `commands/a/restate-goal.md` | `/a/restate-goal` | 用自己的话复述我的目标与要解决的问题 |
+| `commands/c/clarify-options.md` | `/c/clarify-options` | 先问清偏好，再给出 3 版方案 |
+| `commands/c/code-review.md` | `/c/code-review` | 用中文审查代码，聚焦缺陷与可改进点 |
+| `commands/c/restate-goal.md` | `/c/restate-goal` | 用自己的话复述我的目标与要解决的问题 |
 
 ## 撰写规格（对齐 OpenCode Fields / JSON）
 
@@ -88,7 +88,7 @@ Review $ARGUMENTS. Report bugs first.
 REPO=~/allen-skills   # 换成你的克隆路径
 TARGET=~/.config/opencode/commands
 mkdir -p "$TARGET"
-# 保留相对路径（含 a/ 前缀命名空间），使 /a/code-review 可用
+# 保留相对路径（含 c/ 前缀命名空间），使 /c/code-review 可用
 while IFS= read -r -d '' f; do
   rel="${f#"$REPO"/commands/}"
   mkdir -p "$TARGET/$(dirname "$rel")"
@@ -96,6 +96,6 @@ while IFS= read -r -d '' f; do
 done < <(find "$REPO/commands" -type f -name '*.md' -print0)
 ```
 
-同名路径用本仓版本覆盖；本地独有的 `.md` 保留。若本地仍链着旧的顶层 `code-review.md` 等，可手动删掉以免与 `/a/...` 并存混淆。
+同名路径用本仓版本覆盖；本地独有的 `.md` 保留。若本地仍链着旧的顶层或 `/a/...` 路径，可手动删掉以免与 `/c/...` 并存混淆。
 
 项目级命令也可放在某个仓库的 `.opencode/commands/`；本仓这份面向「跨项目共用」的全局命令。

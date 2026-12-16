@@ -56,7 +56,7 @@ npx skills add xue7106211/allen-skills --skill preflight
 REPO=~/allen-skills   # 换成你的克隆路径
 TARGET=~/.config/opencode/commands
 mkdir -p "$TARGET"
-# 保留相对路径（含 a/ 前缀命名空间），使 /a/code-review 可用
+# 保留相对路径（含 c/ 前缀命名空间），使 /c/code-review 可用
 while IFS= read -r -d '' f; do
   rel="${f#"$REPO"/commands/}"
   mkdir -p "$TARGET/$(dirname "$rel")"
@@ -64,7 +64,7 @@ while IFS= read -r -d '' f; do
 done < <(find "$REPO/commands" -type f -name '*.md' -print0)
 ```
 
-同名路径用本仓版本覆盖；本地独有的 `.md` 保留。本仓命令统一挂在 `/a/...` 下，见 `docs/opencode-commands.md`。
+同名路径用本仓版本覆盖；本地独有的 `.md` 保留。本仓命令统一挂在 `/c/...` 下，见 `docs/opencode-commands.md`。
 
 ## 上游同步（Upstream sync）
 
