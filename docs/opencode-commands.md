@@ -74,8 +74,23 @@ Review $ARGUMENTS. Report bugs first.
 ## 本机 symlink 安装
 
 ```bash
-# 若 ~/.config/opencode/commands 已存在且非 symlink，先把其中的 .md 迁入本仓 commands/，再删除或改名旧目录
-ln -s ~/allen-skills/commands ~/.config/opencode/commands
+REPO=~/allen-skills   # 换成你的克隆路径
+TARGET=~/.config/opencode/commands
+
+mkdir -p ~/.config/opencode
+
+# 已正确链到本仓：无需再做
+if [[ -L "$TARGET" && "$(readlink "$TARGET")" == "$REPO/commands" ]]; then
+  echo "already linked"
+# 目标是普通目录：先把其中的 .md 迁入 $REPO/commands/，再删掉空目录后链接
+elif [[ -d "$TARGET" && ! -L "$TARGET" ]]; then
+  echo "move existing .md into $REPO/commands/, then: rmdir \"$TARGET\" && ln -s \"$REPO/commands\" \"$TARGET\""
+# 其他已存在目标（错误链接等）：先处理后再链，避免在目录内再套一层 commands/
+elif [[ -e "$TARGET" ]]; then
+  echo "resolve existing $TARGET first, then: ln -s \"$REPO/commands\" \"$TARGET\""
+else
+  ln -s "$REPO/commands" "$TARGET"
+fi
 ```
 
-若本仓克隆路径不同，把 `~/allen-skills` 换成实际路径。项目级命令也可放在某个仓库的 `.opencode/commands/`；本仓这份面向「跨项目共用」的全局命令。
+项目级命令也可放在某个仓库的 `.opencode/commands/`；本仓这份面向「跨项目共用」的全局命令。

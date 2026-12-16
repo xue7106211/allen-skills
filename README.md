@@ -51,10 +51,13 @@ npx skills add xue7106211/allen-skills --skill preflight
 `commands/` 存放 [OpenCode](https://opencode.ai/docs/commands/) 自定义 slash command 提示词（Markdown），**不是** skill，不会被 `npx skills add` 当作 skill 安装。本机可 symlink 到 OpenCode 全局命令目录：
 
 ```bash
+mkdir -p ~/.config/opencode
+# 若 ~/.config/opencode/commands 已是指向本仓的正确 symlink，跳过
+# 若是普通目录：先把其中的 .md 迁入本仓 commands/，再 rmdir 后执行下一行（勿在已存在的目录上直接 ln，否则会套成 commands/commands）
 ln -s ~/allen-skills/commands ~/.config/opencode/commands
 ```
 
-（克隆路径不同则改左侧路径；若目标已有文件，先迁入本仓再链。）详见 `docs/opencode-commands.md`。
+（克隆路径不同则改 `ln -s` 左侧路径。）撰写规格与完整安装步骤见 `docs/opencode-commands.md`。
 
 ## 上游同步（Upstream sync）
 
