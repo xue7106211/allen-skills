@@ -54,7 +54,7 @@ npx skills add xue7106211/allen-skills --skill preflight
 ln -s ~/allen-skills/commands ~/.config/opencode/commands
 ```
 
-（克隆路径不同则改左侧路径；若目标已有文件，先迁入本仓再链。）详见 `commands/README.md`。
+（克隆路径不同则改左侧路径；若目标已有文件，先迁入本仓再链。）详见 `docs/opencode-commands.md`。
 
 ## 上游同步（Upstream sync）
 

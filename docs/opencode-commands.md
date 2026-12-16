@@ -1,6 +1,8 @@
 # OpenCode Commands
 
-本目录存放 [OpenCode](https://opencode.ai/docs/commands/) 自定义 slash command 的 Markdown 提示词，随本仓版本管理，**不是** Agent Skill（不要在此放 `SKILL.md`）。
+`commands/` 存放 [OpenCode](https://opencode.ai/docs/commands/) 自定义 slash command 的 Markdown 提示词，随本仓版本管理，**不是** Agent Skill（不要在该目录放 `SKILL.md`）。
+
+说明文档放在本文件（`docs/opencode-commands.md`），而不是 `commands/` 内：OpenCode 会发现目录下每一个 `.md`，若把 README 放进去会多出假命令 `/README`。
 
 ## 命名规则
 
