@@ -4,7 +4,7 @@
     "ref": "main",
     "path": "skills/unslop",
     "license": "LICENSE",
-    "commit": "896748a3220f50b16070b065941d9abba9e9b4f3"
+    "commit": "7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd"
   },
   "impeccable": {
     "repo": "https://github.com/pbakaus/impeccable",
@@ -12,7 +12,7 @@
     "path": ".agents/skills/impeccable",
     "license": "LICENSE",
     "notice": "NOTICE.md",
-    "commit": "9e3373e38ace4169a5c1f32fea6f0978a1dc2555"
+    "commit": "28f5b646621cecfd9b632d0064ca1f1bd9cb5076"
   },
   "preflight": {
     "repo": "https://github.com/preflightsh/preflight",

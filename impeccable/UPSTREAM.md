@@ -5,4 +5,4 @@ It is synced automatically by `scripts/sync-upstream.sh` and the
 `Sync upstream skills` workflow. Do not edit files here; local changes are
 overwritten on the next sync. See `LICENSE` for the upstream license and credit.
 
-- Upstream commit: `9e3373e38ace4169a5c1f32fea6f0978a1dc2555`
+- Upstream commit: `28f5b646621cecfd9b632d0064ca1f1bd9cb5076`
